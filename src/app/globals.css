@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Near-monochrome, royal blue as the single accent
+ * (reserved for the primary action + active state), navy for the one dark
+ * surface. IBM Plex Sans for UI, IBM Plex Mono for all data.
+ */
+:root {
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --sunken: #eef1f4;
+  --line: #e2e6ea;
+  --line-strong: #cbd2d9;
+
+  --ink: #14171a;
+  --ink-muted: #5a626b;
+  --ink-faint: #8c949d;
+
+  --navy: #0b1e36;
+  --navy-line: #244c74;
+
+  --accent: #1b57d6;
+  --accent-hover: #1648b0;
+  --accent-weak: #e7eefc;
+
+  --pass: #157347;
+  --pass-bg: #e6f2eb;
+  --warn: #8a5a00;
+  --warn-bg: #fbf1dd;
+  --fail: #b42318;
+  --fail-bg: #fbeae8;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-navy: var(--navy);
+  --color-navy-line: var(--navy-line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-weak: var(--accent-weak);
+  --color-pass: var(--pass);
+  --color-pass-bg: var(--pass-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-fail: var(--fail);
+  --color-fail-bg: var(--fail-bg);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+/* Consistent keyboard-focus ring for every interactive element that doesn't
+ * manage its own (tabs, header buttons, preset cards, disclosures, menus).
+ * Components with their own focus-visible ring keep it (higher specificity). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Quiet sentence-case section label. */
+.micro {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stage cross-fade (disabled for reduced-motion users). */
+@media (prefers-reduced-motion: no-preference) {
+  .stage-enter {
+    animation: stageIn 180ms ease;
+  }
+}
+@keyframes stageIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.thin-scroll::-webkit-scrollbar {
+  height: 9px;
+  width: 9px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
